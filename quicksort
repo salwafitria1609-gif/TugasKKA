@@ -1,0 +1,19 @@
+def quick_sort(arr):
+    # Basis kasus: jika array memiliki 1 elemen atau kurang
+    if len(arr) <= 1:
+        return arr
+    
+    # Pilih pivot (disini dipilih elemen tengah untuk optimasi)
+    pivot = arr[len(arr) // 2]
+    # Pisahkan elemen ke tiga kelompok
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    
+    # Rekursif pada bagian kiri dan kanan, lalu gabungkan
+    return quick_sort(left) + middle + quick_sort(right)
+
+# Penggunaan
+data = [5, 2, 9, 1, 5, 6]
+data_terurut = quick_sort(data)
+print("Array yang sudah diurutkan:", data_terurut)
